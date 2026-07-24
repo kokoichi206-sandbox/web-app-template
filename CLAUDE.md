@@ -62,6 +62,9 @@ pnpm db:studio        # Prisma Studio 起動
 - **外部 API アダプター**: [.claude/rules/external-api-adapters.md](.claude/rules/external-api-adapters.md)
 - **DB マイグレーション**: [.claude/rules/database-migrations.md](.claude/rules/database-migrations.md)
 - **コーディングベストプラクティス**: [.claude/rules/coding-best-practices.md](.claude/rules/coding-best-practices.md)
+- **テスト規約**: [.claude/rules/test-conventions.md](.claude/rules/test-conventions.md)
+- **後方互換性の過剰対応禁止**: [.claude/rules/no-unnecessary-backward-compatibility.md](.claude/rules/no-unnecessary-backward-compatibility.md)
+- **env スキーマと .env.example の同期**: [.claude/rules/env-variable-management.md](.claude/rules/env-variable-management.md)
 
 ### その他
 
