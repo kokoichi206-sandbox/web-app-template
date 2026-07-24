@@ -3,7 +3,32 @@
   "cleanupPeriodDays": 30,
   "language": "japanese",
   "respectGitignore": true,
+  "plansDirectory": "docs/plans/",
+  "enabledMcpjsonServers": ["sentry", "supabase", "vercel", "notion", "playwright"],
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-prisma-migrations.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-edited-file.sh\""
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
@@ -78,14 +103,7 @@
       "Grep",
       "Glob",
       "WebFetch(domain:*)",
-      "WebSearch",
-      "Write(./**)",
-      "Write(!.git/**)",
-      "Write(!node_modules/**)",
-      "Write(!dist/**)",
-      "Write(!build/**)",
-      "Write(!.next/**)",
-      "Write(!coverage/**)"
+      "WebSearch"
     ],
     "deny": [
       "Bash(rm -rf /)",
@@ -100,11 +118,7 @@
       "Edit(/etc/**)",
       "Edit(/usr/**)",
       "Edit(/var/**)",
-      "Edit(~/.ssh/id_*)",
-      "Write(/etc/**)",
-      "Write(/usr/**)",
-      "Write(/var/**)",
-      "Write(~/.ssh/id_*)"
+      "Edit(~/.ssh/id_*)"
     ]
   },
   "env": {
