@@ -1,5 +1,5 @@
 ---
-globs:
+paths:
   - prisma/schema.prisma
   - prisma/migrations/**
 ---
@@ -14,17 +14,17 @@ globs:
 # 1. スキーマ編集
 # prisma/schema.prisma を編集
 
-# 2. マイグレーション生成
-pnpm db:generate
+# 2. マイグレーション生成とローカル適用、Prisma Client の再生成
+npx prisma migrate dev --name <変更内容>
 
-# 3. マイグレーション適用（ローカル）
-pnpm db:migrate
-
-# 4. 型チェック
+# 3. 型チェック
 pnpm type-check
 ```
 
 マイグレーションファイルは必ず PR に同梱する。
+
+`pnpm db:generate`（`prisma generate`）は Prisma Client を生成するだけで、マイグレーションは作らない。
+`pnpm db:push`（`prisma db push`）はスキーマを DB に直接反映して履歴を残さないため、マイグレーション運用を始めた後は使わない。
 
 ## DB 命名規則
 

@@ -1,5 +1,5 @@
 ---
-globs:
+paths:
   - src/server/usecases/**
 ---
 
