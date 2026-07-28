@@ -1,5 +1,5 @@
 ---
-globs:
+paths:
   - src/server/**
   - src/shared/errors.ts
   - src/shared/result.ts

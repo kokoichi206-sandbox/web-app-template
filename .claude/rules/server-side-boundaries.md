@@ -1,5 +1,5 @@
 ---
-globs:
+paths:
   - src/server/handlers/actions/**
   - src/server/usecases/**
   - src/server/repositories/**
